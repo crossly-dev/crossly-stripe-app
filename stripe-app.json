@@ -1,0 +1,73 @@
+{
+  "id": "net.crossly.sales-sync",
+  "version": "1.0.0",
+  "name": "Crossly",
+  "icon": "./icon.png",
+  "distribution_type": "public",
+  "stripe_api_access_type": "oauth",
+  "allowed_redirect_uris": [
+    "https://crossly.net/api/auth/oauth/stripe-app/callback"
+  ],
+  "sandbox_install_compatible": true,
+  "permissions": [
+    {
+      "permission": "event_read",
+      "purpose": "Receive payment events from your account so Crossly can record each sale as it happens."
+    },
+    {
+      "permission": "checkout_session_read",
+      "purpose": "Read Checkout Session and Payment Link line items to find which item was sold."
+    },
+    {
+      "permission": "payment_intent_read",
+      "purpose": "Read a payment's amount, metadata and payment method (including Terminal) to record the sale."
+    },
+    {
+      "permission": "charge_read",
+      "purpose": "Read charges, including charges made without a PaymentIntent, and show them on the payment page."
+    },
+    {
+      "permission": "product_read",
+      "purpose": "Read product names and metadata (such as a SKU) to match the product to your Crossly item."
+    },
+    {
+      "permission": "plan_read",
+      "purpose": "Read price metadata (such as a SKU on the price) to match the price to your Crossly item."
+    },
+    {
+      "permission": "invoice_read",
+      "purpose": "Read invoice line items when a paid invoice is the sale."
+    }
+  ],
+  "ui_extension": {
+    "views": [
+      {
+        "viewport": "stripe.dashboard.payment.detail",
+        "component": "PaymentDetailView"
+      },
+      {
+        "viewport": "settings",
+        "component": "AppSettings"
+      },
+      {
+        "viewport": "stripe.dashboard.drawer.default",
+        "component": "DrawerDefaultView"
+      }
+    ],
+    "content_security_policy": {
+      "connect-src": [
+        "https://crossly.net/api/stripe-app/ui/"
+      ],
+      "image-src": [
+        "https://cdn.crossly.net/"
+      ],
+      "purpose": "Connects to Crossly to show and record the item sold in each payment, and loads item photos from Crossly."
+    }
+  },
+  "post_install_action": {
+    "type": "settings"
+  },
+  "constants": {
+    "API_BASE": "https://crossly.net/api/stripe-app/ui/"
+  }
+}

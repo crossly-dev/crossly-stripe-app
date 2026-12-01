@@ -1,0 +1,13 @@
+{
+  "extends": "stripe-app.json",
+  "ui_extension": {
+    "content_security_policy": {
+      "connect-src": [
+        "http://localhost:3001/api/stripe-app/ui/"
+      ]
+    }
+  },
+  "constants": {
+    "API_BASE": "http://localhost:3001/api/stripe-app/ui/"
+  }
+}

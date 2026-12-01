@@ -1,0 +1,4 @@
+{
+  "extends": "@stripe/ui-extension-tools/tsconfig.ui-extension.json",
+  "include": ["src", "ui-extension.d.ts"]
+}
